@@ -132,8 +132,8 @@ textarea{min-height:96px;resize:vertical}
 
 <script>
 {
-const SEED=`คุกเข่า|COCKTAIL|th
-เธอ|COCKTAIL|th
+const SEED=`คุกเข่า|COCKTAIL|th|ฉันกำลังขอร้องอ้อนวอนเธออย่าไป / ทิ้งตัวลงคุกเข่ากอดขาเธอเอาไว้
+เธอ|COCKTAIL|th|เธอ / เธอยังคิดถึงฉันไหม / เมื่อสองเรานั้นยังคงห่างไกล / เมื่อเวลาพาเราให้ไกลกัน
 คู่ชีวิต|COCKTAIL|th
 นิทาน|MUSKETEERS|th
 พิจารณา|Musketeers ft. MAIYARAP|th
@@ -407,7 +407,7 @@ Toxic|Britney Spears|in`;
 const K='rongtor-v1', KC='rongtor-covers-v1';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const seedSongs=()=>SEED.split(/\r?\n/).map((l,i)=>{const[t,a,g]=l.split('|');return{id:'s'+i,t,a,g,h:''}});
+const seedSongs=()=>SEED.split(/\r?\n/).map((l,i)=>{const[t,a,g,hk]=l.split('|');return{id:'s'+i,t,a,g,h:(hk||'').split(' / ').join('\n')}});
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 const saveCovers=()=>{try{localStorage.setItem(KC,JSON.stringify(C));return true}catch{toast('ที่เก็บรูปเต็ม ลองใช้รูปเล็กลง');return false}};
@@ -415,6 +415,7 @@ const saveCovers=()=>{try{localStorage.setItem(KC,JSON.stringify(C));return true
 let S=load(K,null);
 if(!S||!Array.isArray(S.songs))S={songs:seedSongs(),mode:'th',pool:[],done:[],cur:null,skips:0,hist:[],started:false};
 let C=load(KC,{});
+{const sd=seedSongs();for(const s of S.songs){const o=sd.find(x=>x.id===s.id&&x.t===s.t);if(o&&o.h&&!s.h)s.h=o.h}}
 
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.codePointAt(0))%360;return h};
 const art=(s,tag)=>{const h=hue(s.t+s.a);return `<div class="art" style="background:linear-gradient(135deg,hsl(${h} 85% 62%),hsl(${(h+50)%360} 80% 45%))">${tag?`<span class="tag">${s.g==='in'?'สากล':'ไทย'}</span>`:''}<div class="disc"><div class="lab" style="background:hsl(${h} 90% 78%)">${esc([...s.t.replace(/^[\s(]+/,'')][0]||'♪')}</div></div></div>`};
