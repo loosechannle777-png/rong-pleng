@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เกมร้องเพลงต่อ</title>
+<meta name="claude:search" content="เกมแฟลชการ์ดร้องเพลงสำหรับเล่นบนแท็บเล็ต สุ่มเพลงขึ้นทีละใบ พร้อมชื่อเพลง ศิลปิน ท่อนฮุก และปก ผู้เล่นกดว่าร้องได้หรือข้าม เพลงที่ข้ามจะสุ่มกลับมาใหม่ หน้าตาเหมือนเวทีคอนเสิร์ตตอนกลางคืน คล้ายเกมปาร์ตี้หรือคาราโอเกะ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Anuphan:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14101c;--panel:#221a2e;--ink:#fbf6ee;--mute:#b8aec6;--hot:#ff4f6d;--sun:#ffd23f;--ok:#3ddc97}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Anuphan,"Leelawadee UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 18px;background:var(--panel);font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,.ttl{font-family:Mitr,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.app{min-height:100%;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% -10%,#3a1f3f 0%,transparent 60%),var(--bg)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px}
+header h1{font-size:26px;flex:1;color:var(--sun)}
+.stat{font-size:15px;color:var(--mute)}
+.stat b{color:var(--ink);font-size:20px}
+.bar{height:6px;background:#ffffff14}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--sun));width:0;transition:width .4s}
+main{flex:1;display:grid;place-items:center;padding:20px}
+.card{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
+@media(max-width:760px),(orientation:portrait){.card{grid-template-columns:minmax(0,1fr);gap:20px;text-align:center}.cover{max-width:min(420px,70vw);margin-inline:auto}}
+.cover{aspect-ratio:1;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px #000c,0 0 0 1px #ffffff1a}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.art{width:100%;height:100%;display:grid;place-items:center;position:relative}
+.art .disc{width:78%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0910 0 2px,#17131f 2px 5px);display:grid;place-items:center;box-shadow:0 10px 40px #0008}
+.art .lab{width:40%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 clamp(28px,6vw,64px)/1 Mitr,sans-serif;color:#14101c}
+.art .tag{position:absolute;left:14px;top:12px;font:600 13px Mitr;color:#14101cb0;background:#ffffffa0;padding:2px 10px;border-radius:99px}
+.info{display:flex;flex-direction:column;gap:14px}
+.ttl{font-size:clamp(36px,5.5vw,64px);overflow-wrap:anywhere}
+.artist{font-size:clamp(20px,2.6vw,28px);color:var(--sun);font-weight:600}
+.hook{font-size:clamp(19px,2.3vw,26px);background:#ffffff0d;border-left:5px solid var(--hot);padding:14px 18px;border-radius:0 14px 14px 0;white-space:pre-line;text-align:left}
+.hook.empty{color:var(--mute);font-size:16px;border-left-color:#ffffff30}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin-top:8px}
+.acts button{min-height:76px;font:600 24px Mitr,sans-serif;border-radius:20px}
+.skip{background:#ffffff14}
+.yes{background:var(--sun);color:#14101c}
+.badge{display:inline-block;font-size:14px;padding:2px 12px;border-radius:99px;background:#ff4f6d33;color:#ffc2cd;justify-self:start;align-self:flex-start}
+@media(max-width:760px),(orientation:portrait){.badge{align-self:center}}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;font-size:15px;background:#ffffff10}
+.pop{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+.start{text-align:center;max-width:640px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.start h2{font-size:clamp(40px,7vw,72px);color:var(--sun)}
+.start p{color:var(--mute);margin:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.seg button[aria-pressed=true]{background:var(--hot);color:#fff}
+.go{background:var(--sun);color:#14101c;font:600 28px Mitr;min-height:80px;padding:0 48px;border-radius:24px}
+/* drawer */
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:20px;width:min(760px,96vw);max-height:92vh}
+dialog::backdrop{background:#000a}
+.dh{display:flex;gap:10px;align-items:center;padding:16px 18px;border-bottom:1px solid #ffffff14;position:sticky;top:0;background:var(--panel);z-index:1;flex-wrap:wrap}
+.dh h2{flex:1;font-size:24px}
+.db{padding:14px 18px;overflow:auto;max-height:calc(92vh - 80px)}
+input[type=text],input[type=search],textarea{width:100%;background:#00000040;border:1px solid #ffffff22;border-radius:12px;padding:10px 12px;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.row{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff0d}
+.row .th{width:48px;height:48px;border-radius:10px;overflow:hidden;flex:none}
+.row .th img,.row .th .art{width:100%;height:100%;object-fit:cover}
+.row .tx{flex:1}
+.row .tx b{display:block;font-weight:600}
+.row .tx small{color:var(--mute)}
+.row .st{font-size:13px;padding:2px 8px;border-radius:99px;flex:none}
+.st.done{background:#3ddc9733;color:var(--ok)}
+.row button{min-height:44px;font-size:15px}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:4px;font-size:15px;color:var(--mute)}
+.fx{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pri{background:var(--sun);color:#14101c}
+.del{background:#ff4f6d33;color:#ffc2cd}
+.note{font-size:14px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>เกมร้องเพลงต่อ</h1>
+    <span class="stat">ร้องได้ <b id="sDone">0</b> · เหลือ <b id="sLeft">0</b> · ข้าม <b id="sSkip">0</b> ครั้ง</span>
+    <div class="tools">
+      <button id="bUndo" type="button">ย้อนกลับ</button>
+      <button id="bList" type="button">รายชื่อเพลง</button>
+      <button id="bNew" type="button">เริ่มรอบใหม่</button>
+    </div>
+  </header>
+  <div class="bar"><i id="prog"></i></div>
+  <main id="stage"></main>
+</div>
+
+<dialog id="dList">
+  <div class="dh"><h2>รายชื่อเพลง</h2><button id="bAdd" type="button" class="pri">+ เพิ่มเพลง</button><button type="button" data-close>ปิด</button></div>
+  <div class="db">
+    <input id="q" type="search" placeholder="ค้นหาเพลงหรือศิลปิน">
+    <p class="note" id="lnote"></p>
+    <div id="rows"></div>
+    <details style="margin-top:18px">
+      <summary>สำรองหรือย้ายรายชื่อไปเครื่องอื่น</summary>
+      <div class="f" style="margin-top:10px">
+        <p class="note">กดคัดลอกแล้วไปวางในเครื่องอื่น ข้อมูลที่ได้มีทั้งชื่อเพลงและท่อนฮุก แต่ไม่รวมรูปปก</p>
+        <textarea id="io" placeholder="วางข้อมูลที่คัดลอกมาตรงนี้"></textarea>
+        <div class="fx"><button id="bCopy" type="button">คัดลอกรายชื่อ</button><button id="bImp" type="button">นำเข้าจากช่องด้านบน</button><button id="bReset" type="button" class="del">คืนค่ารายชื่อเริ่มต้น</button></div>
+      </div>
+    </details>
+  </div>
+</dialog>
+
+<dialog id="dEdit">
+  <div class="dh"><h2 id="eh">แก้ไขเพลง</h2><button type="button" data-close>ปิด</button></div>
+  <form class="db f" id="ef">
+    <label>ชื่อเพลง<input id="eT" type="text" required></label>
+    <label>ศิลปิน<input id="eA" type="text"></label>
+    <label>หมวด
+      <select id="eG" style="min-height:44px;background:#00000040;border:1px solid #ffffff22;border-radius:12px;padding:0 10px"><option value="th">เพลงไทย</option><option value="in">เพลงสากล</option></select>
+    </label>
+    <label>ท่อนฮุก (พิมพ์หรือวางเนื้อท่อนติดหูเอง)<textarea id="eH"></textarea></label>
+    <label>รูปปกเพลง<input id="eC" type="file" accept="image/*"></label>
+    <div class="fx"><span class="note" id="eCn"></span><button type="button" id="eCx">ลบรูปปก</button></div>
+    <div class="fx"><button type="submit" class="pri">บันทึก</button><button type="button" id="eDel" class="del">ลบเพลงนี้</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const SEED=`คุกเข่า|COCKTAIL|th
+เธอ|COCKTAIL|th
+คู่ชีวิต|COCKTAIL|th
+นิทาน|MUSKETEERS|th
+พิจารณา|Musketeers ft. MAIYARAP|th
+แค่คุณ|Musketeers|th
+ใจความสำคัญ|Musketeers|th
+ขอนไม้กับเรือ|บ่าววี RSIAM|th
+ต่อยให้|Txrbo|th
+Reborn|Atom ชนกันต์|th
+อ้าว|Atom ชนกันต์|th
+ทางของฝุ่น|Atom ชนกันต์|th
+กลับมาทำไม|หม่ำ จ๊กมก|th
+ดอกกระเจียวบาน|ก้อง ห้วยไร่|th
+นะหน้าทอง|โจอี้ ภูวศิษฐ์|th
+เต๋อ|โจอี้ ภูวศิษฐ์|th
+หัวใจผมว่าง (ไฟเย็น)|YOUNGOHM x สุรพล สมบัติเจริญ|th
+ธารารัตน์|YOUNGOHM|th
+แค่เธอแค่เธอ|YOUNGOHM ft. KT KRATAE|th
+KIMINOTO|SPRITE ft. YOUNGOHM|th
+ลูกอม|วัชราวลี|th
+แดงกับเขียว|TaitosmitH|th
+ยาพิษ|Bodyslam|th
+เรือเล็กควรออกจากฝั่ง|Bodyslam|th
+เคลิ้ม|Slot Machine|th
+คุณนายตื่นสาย|TEMI ft. KiRANA|th
+ไม่บอกเธอ|Bedroom Audio|th
+เนเน่... นายแน่มาก|แอ๊ด คาราบาว และผองเพื่อน|th
+คนล่าฝัน|คาราบาว|th
+บัวลอย|คาราบาว|th
+อยากร้องดังดัง|ปาล์มมี่|th
+ซ่อนกลิ่น|ปาล์มมี่|th
+โสดกะปริบกะปรอย|ปอ อรรณพ|th
+เปิดเพลงไหน เปิดเมื่อไหร่ ก็ยังสวยงาม|TATTOO COLOUR|th
+Cinderella|TATTOO COLOUR|th
+วาฬเกยตื้น|GUNGUN|th
+ฉลามชอบงับคุณ|Bonnadol ft. IIVY B|th
+ทักครับ|Lipta ft. GUYGEEGEE|th
+อ้ายจัสวอนนาเป็นแฟนยูได้บ่|สิงโต นำโชค|th
+เกาะสวาทหาดสวรรค์|GAVIN:D x DGERRARD|th
+รักรักรักรักรักรัก (Talk Less)|D GERRARD|th
+เป็นไรไหม|OG-ANIC x LAZYLOXY|th
+แรงโน้มถ่วง|25hours|th
+ไม่เคย|25hours|th
+ไอติม (Skibidi)|JUEPAK|th
+จี่หอย|พี สะเดิด|th
+Too Much So Much Very Much|เบิร์ด ธงไชย|th
+เกิดมาหล่อ|Yoghurt Band|th
+เฮง เฮง เฮง|CHINA DOLLS|th
+แว้นฟอหล่อเฟี้ยว|แจ๊ส สปุ๊กนิค ปาปิยอง กุ๊กกุ๊ก|th
+แฟนพันธุ์ทาง (Spy)|Timethai|th
+HIT ME UP|TIMETHAI|th
+คุณและคุณเท่านั้น|แกงส้ม ธนทัต|th
+เพื่อนเล่น ไม่เล่นเพื่อน|Tilly Birds ft. MILLI|th
+อยู่ได้ (ineednoone)|Tilly Birds|th
+แก้มน้องนางนั้นแดงกว่าใคร|เขียนไขและวานิช|th
+แอ๊ดคาราบาว|GUNNER ft. YOUNGGU|th
+ข้างกาย|Safeplanet|th
+ฝนตกไหม|Three Man Down|th
+ข้างกัน (City)|Three Man Down ft. ออม TELEx TELEXs|th
+ชุดโกโกวา|Tongtang Family|th
+กุ๊กกู๋|ABIGAiL|th
+พิง|นนท์ ธนนท์|th
+พูดลอยๆ (Just Sayin')|YUPP!|th
+เพ้อเจ้อ|ALARM9|th
+จั๊กกิ้มกับตั๊กโต|วงตั๊กโต อาร์สยาม|th
+โจงกระเบน|นคร มงคลายน|th
+สองรัก|ZEAL|th
+ไก่|เป้ อารักษ์|th
+คนกลัวเมีย|Mushroom Hunter|th
+ท็อปในรุ่น|ฮันเตอร์|th
+เลือกได้ไหม|ZA ZA|th
+ใจสั่งมา|Sek Loso|th
+สอนใคร (Teach)|Pae Arak|th
+คนสวย (Beautiful One)|Pae Arak ft. AUTTA|th
+Sunday|Morvasu|th
+ชาร์จแบตหน่อย (My Charger)|Morvasu ft. Praesun|th
+ความหวาน (Sweet)|Lula|th
+จิ๊จ๊ะ|Silly Fools|th
+ขี้หึง|Silly Fools|th
+เล่นของสูง|Big Ass|th
+ทรงอย่างแบด (Bad Boy)|Paper Planes|th
+ลาลาลอย|The TOYS|th
+ก่อนฤดูฝน|The TOYS|th
+ฤดูร้อน|Paradox|th
+ทุกอย่าง|Scrubb|th
+แพ้ทาง|Labanoon|th
+ทิ้งไว้กลางทาง|Potato|th
+ภาพจำ|Pop Pongkool|th
+เพื่อนสนิท|Endorphine|th
+ความเชื่อ|Bodyslam|th
+คิดถึง|Bodyslam|th
+แสงสุดท้าย|Bodyslam|th
+ใครคนนั้น|Bodyslam|th
+เวลาเธอยิ้ม|Polycat|th
+พบกันใหม่|Polycat|th
+ถ้าเราเจอกันอีก|Tilly Birds|th
+Same Page?|Tilly Birds|th
+เพลงรัก|Three Man Down|th
+ฝนตกที่หน้าต่าง|Loso|th
+รักเธอทั้งหมดของหัวใจ|Pause|th
+ฤดูที่ฉันเหงา|Flure|th
+เรื่องที่ขอ|Lula|th
+ทนพิษบาดแผลไม่ไหว|Big Ass|th
+สบาย สบาย|เบิร์ด ธงไชย|th
+เพียงชายคนนี้ (ไม่ใช่ผู้วิเศษ)|เบิร์ด ธงไชย|th
+ไกลแค่ไหนคือใกล้|Getsunova|th
+คำถามซึ่งไร้คนตอบ|Getsunova|th
+ชอบตัวเองตอนอยู่กับเธอ|Ink Waruntorn|th
+พักก่อน|MILLI|th
+Dum Dum|Jeff Satur|th
+ยินดีที่ไม่รู้จัก|25hours|th
+มีผลต่อหัวใจ|Nuvo|th
+ห่อหมกฮวกไปฝากป้า|เวียง นฤมล|th
+กระแซะเข้ามาซิ|ลำไย ไหทองคำ|th
+ผู้ชายในฝัน|ลำไย ไหทองคำ|th
+คนบ้านเดียวกัน|ไผ่ พงศธร|th
+เต่างอย|จินตหรา พูนลาภ|th
+Old Town Road|Lil Nas X ft. Billy Ray Cyrus|in
+Take Me Home, Country Roads|John Denver|in
+death bed (coffee for your head)|Powfu ft. beabadoobee|in
+Love Me Again|John Newman|in
+Die For You (Remix)|The Weeknd & Ariana Grande|in
+Till I Collapse|Eminem|in
+Without Me|Eminem|in
+Gangnam Style|PSY|in
+Alone|Marshmello|in
+Happy|Pharrell Williams|in
+Shoot to Thrill|AC/DC|in
+Waka Waka (This Time for Africa)|Shakira|in
+Uptown Funk|Mark Ronson ft. Bruno Mars|in
+La La La|Naughty Boy ft. Sam Smith|in
+abcdefu|GAYLE|in
+Girls Like You|Maroon 5 ft. Cardi B|in
+Sugar|Maroon 5|in
+Moves Like Jagger|Maroon 5 ft. Christina Aguilera|in
+Despacito|Luis Fonsi ft. Daddy Yankee|in
+Shape of You|Ed Sheeran|in
+Counting Stars|OneRepublic|in
+New Thang|Redfoo|in
+Young Dumb & Broke|Khalid|in
+Believer|Imagine Dragons|in
+I Love You So|The Walters|in
+How Far I'll Go|Auli'i Cravalho|in
+Somewhere Over the Rainbow|Israel Kamakawiwoʻole|in
+Roar|Katy Perry|in
+All Star|Smash Mouth|in
+Don't Stop 'Til You Get Enough|Michael Jackson|in
+Life Goes On|Oliver Tree|in
+We Are Number One|LazyTown|in
+PPAP|PIKOTARO|in
+Waiting For Love|Avicii|in
+Butterfly|Smile.dk|in
+Never Gonna Give You Up|Rick Astley|in
+Astronomia (Coffin Dance)|Vicetone & Tony Igy|in
+Wonderwall|Oasis|in
+Creep|Radiohead|in
+The Fox (What Does the Fox Say?)|Ylvis|in
+Big Dawgs|Hanumankind ft. Kalmi|in
+Astronaut In The Ocean|Masked Wolf|in
+Too Sweet|Hozier|in
+You Gotta Move|Mississippi Fred McDowell|in
+I Need a Dollar|Aloe Blacc|in
+Honeypie|JAWNY|in
+Treasure|Bruno Mars|in
+24K Magic|Bruno Mars|in
+Mamushi|Megan Thee Stallion ft. Yuki Chiba|in
+Sunflower|Post Malone & Swae Lee|in
+Beautiful Girls|Sean Kingston|in
+See You Again|Wiz Khalifa ft. Charlie Puth|in
+APT.|ROSÉ & Bruno Mars|in
+Mr. Boombastic|Shaggy|in
+Jingle Bells|เพลงคริสต์มาส|in
+Espresso|Sabrina Carpenter|in
+Please Please Please|Sabrina Carpenter|in
+Flowers|Miley Cyrus|in
+As It Was|Harry Styles|in
+Watermelon Sugar|Harry Styles|in
+Blinding Lights|The Weeknd|in
+Starboy|The Weeknd ft. Daft Punk|in
+Save Your Tears|The Weeknd|in
+Levitating|Dua Lipa|in
+Dance The Night|Dua Lipa|in
+Shake It Off|Taylor Swift|in
+Anti-Hero|Taylor Swift|in
+Cruel Summer|Taylor Swift|in
+drivers license|Olivia Rodrigo|in
+good 4 u|Olivia Rodrigo|in
+vampire|Olivia Rodrigo|in
+Stay|The Kid LAROI & Justin Bieber|in
+Peaches|Justin Bieber|in
+Baby|Justin Bieber ft. Ludacris|in
+Sorry|Justin Bieber|in
+Love Yourself|Justin Bieber|in
+Calm Down|Rema & Selena Gomez|in
+Unholy|Sam Smith & Kim Petras|in
+bad guy|Billie Eilish|in
+BIRDS OF A FEATHER|Billie Eilish|in
+lovely|Billie Eilish & Khalid|in
+Die With A Smile|Lady Gaga & Bruno Mars|in
+Just The Way You Are|Bruno Mars|in
+The Lazy Song|Bruno Mars|in
+Count on Me|Bruno Mars|in
+That's What I Like|Bruno Mars|in
+Locked Out of Heaven|Bruno Mars|in
+Perfect|Ed Sheeran|in
+Thinking Out Loud|Ed Sheeran|in
+Photograph|Ed Sheeran|in
+Bad Habits|Ed Sheeran|in
+Shivers|Ed Sheeran|in
+Someone You Loved|Lewis Capaldi|in
+Night Changes|One Direction|in
+What Makes You Beautiful|One Direction|in
+Heat Waves|Glass Animals|in
+Sweater Weather|The Neighbourhood|in
+Riptide|Vance Joy|in
+Dynamite|BTS|in
+Butter|BTS|in
+Seven|Jung Kook ft. Latto|in
+Cupid|FIFTY FIFTY|in
+Super Shy|NewJeans|in
+Golden|HUNTR/X|in
+How You Like That|BLACKPINK|in
+DDU-DU DDU-DU|BLACKPINK|in
+Pink Venom|BLACKPINK|in
+LALISA|LISA|in
+MONEY|LISA|in
+Rockstar|LISA|in
+FLOWER|JISOO|in
+SOLO|JENNIE|in
+Beautiful Things|Benson Boone|in
+Lose Control|Teddy Swims|in
+A Thousand Years|Christina Perri|in
+Let Her Go|Passenger|in
+Faded|Alan Walker|in
+Closer|The Chainsmokers ft. Halsey|in
+Something Just Like This|The Chainsmokers & Coldplay|in
+Viva La Vida|Coldplay|in
+Yellow|Coldplay|in
+Señorita|Shawn Mendes & Camila Cabello|in
+Havana|Camila Cabello|in
+Dance Monkey|Tones and I|in
+Industry Baby|Lil Nas X & Jack Harlow|in
+Mockingbird|Eminem|in
+Lose Yourself|Eminem|in
+Payphone|Maroon 5 ft. Wiz Khalifa|in
+Memories|Maroon 5|in
+Attention|Charlie Puth|in
+We Don't Talk Anymore|Charlie Puth ft. Selena Gomez|in
+Rolling in the Deep|Adele|in
+Someone Like You|Adele|in
+Hello|Adele|in
+Somebody That I Used to Know|Gotye ft. Kimbra|in
+Cheap Thrills|Sia|in
+Chandelier|Sia|in
+Titanium|David Guetta ft. Sia|in
+Wake Me Up|Avicii|in
+The Nights|Avicii|in
+Let It Go|Idina Menzel|in
+Call Me Maybe|Carly Rae Jepsen|in
+Party Rock Anthem|LMFAO|in
+Timber|Pitbull ft. Ke$ha|in
+Bohemian Rhapsody|Queen|in
+We Will Rock You|Queen|in
+Billie Jean|Michael Jackson|in
+Beat It|Michael Jackson|in
+Kill Bill|SZA|in
+Mood|24kGoldn ft. iann dior|in
+Paint The Town Red|Doja Cat|in
+Say So|Doja Cat|in
+Toxic|Britney Spears|in`;
+
+const K='rongtor-v1', KC='rongtor-covers-v1';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seedSongs=()=>SEED.split(/\r?\n/).map((l,i)=>{const[t,a,g]=l.split('|');return{id:'s'+i,t,a,g,h:''}});
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+const saveCovers=()=>{try{localStorage.setItem(KC,JSON.stringify(C));return true}catch{toast('ที่เก็บรูปเต็ม ลองใช้รูปเล็กลง');return false}};
+
+let S=load(K,null);
+if(!S||!Array.isArray(S.songs))S={songs:seedSongs(),mode:'th',pool:[],done:[],cur:null,skips:0,hist:[],started:false};
+let C=load(KC,{});
+
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.codePointAt(0))%360;return h};
+const art=(s,tag)=>{const h=hue(s.t+s.a);return `<div class="art" style="background:linear-gradient(135deg,hsl(${h} 85% 62%),hsl(${(h+50)%360} 80% 45%))">${tag?`<span class="tag">${s.g==='in'?'สากล':'ไทย'}</span>`:''}<div class="disc"><div class="lab" style="background:hsl(${h} 90% 78%)">${esc([...s.t.replace(/^[\s(]+/,'')][0]||'♪')}</div></div></div>`};
+const cover=(s,tag)=>C[s.id]?`<img alt="ปกเพลง ${esc(s.t)}" src="${C[s.id]}">`:art(s,tag);
+const byId=id=>S.songs.find(s=>s.id===id);
+const inMode=s=>S.mode==='all'||s.g===S.mode;
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+
+function stats(){
+  const total=S.started?S.pool.length+S.done.length:S.songs.filter(inMode).length;
+  $('sDone').textContent=S.done.length;$('sLeft').textContent=S.started?S.pool.length:total;$('sSkip').textContent=S.skips;
+  $('prog').style.width=total?(S.done.length/total*100)+'%':'0';
+  $('bUndo').disabled=!S.hist.length;$('bUndo').style.opacity=S.hist.length?1:.4;
+}
+
+function pick(){
+  const p=S.pool.filter(id=>id!==S.cur);
+  const from=p.length?p:S.pool;
+  S.cur=from.length?from[Math.floor(Math.random()*from.length)]:null;
+}
+
+function render(){
+  stats();
+  const st=$('stage');
+  if(!S.started){
+    const n=c=>S.songs.filter(s=>c==='all'||s.g===c).length;
+    st.innerHTML=`<div class="start pop"><h2>ร้องได้ไหม?</h2>
+    <p>ส่ง iPad ให้คนทาย สุ่มขึ้นทีละเพลง ร้องท่อนฮุกได้กด "ร้องได้" ร้องไม่ได้กด "ข้าม" เพลงที่ข้ามจะสุ่มวนกลับมาอีก</p>
+    <div class="seg">${[['th','เพลงไทย'],['in','เพลงสากล'],['all','ทั้งหมด']].map(([k,l])=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}">${l} (${n(k)})</button>`).join('')}</div>
+    <button type="button" class="go" id="bGo">เริ่มเล่น</button></div>`;
+    return;
+  }
+  if(!S.pool.length){
+    st.innerHTML=`<div class="start pop"><h2>ครบทุกเพลง!</h2><p>ร้องได้ทั้งหมด ${S.done.length} เพลง ข้ามไปทั้งหมด ${S.skips} ครั้ง</p><button type="button" class="go" id="bAgain">เล่นอีกรอบ</button></div>`;
+    return;
+  }
+  const s=byId(S.cur);if(!s){S.pool=S.pool.filter(byId);pick();save();return render()}
+  st.innerHTML=`<div class="card pop" key="${esc(s.id)}">
+    <div class="cover">${cover(s,true)}</div>
+    <div class="info">
+      ${S.hist.some(h=>h.a==='skip'&&h.id===s.id)?'<span class="badge">วนกลับมาอีกครั้ง</span>':''}
+      <div class="ttl">${esc(s.t)}</div>
+      <div class="artist">${esc(s.a)}</div>
+      ${s.h?`<div class="hook">${esc(s.h)}</div>`:`<div class="hook empty">ยังไม่มีท่อนฮุก ร้องท่อนที่จำได้ไปเลย หรือกด "แก้ไขเพลงนี้" เพื่อใส่เนื้อเพลง</div>`}
+      <div class="acts"><button type="button" class="skip" id="bSkip">ข้าม</button><button type="button" class="yes" id="bYes">ร้องได้!</button></div>
+      <div class="tools"><button type="button" id="bEditCur">แก้ไขเพลงนี้</button></div>
+    </div></div>`;
+}
+
+function start(){
+  S.pool=S.songs.filter(inMode).map(s=>s.id);S.done=[];S.skips=0;S.hist=[];S.cur=null;S.started=true;pick();save();render();
+}
+function act(a){
+  if(!S.cur)return;
+  S.hist.push({a,id:S.cur});if(S.hist.length>200)S.hist.shift();
+  if(a==='yes'){S.pool=S.pool.filter(id=>id!==S.cur);S.done.push(S.cur)}else S.skips++;
+  pick();save();render();
+}
+function undo(){
+  const h=S.hist.pop();if(!h)return;
+  if(h.a==='yes'){S.done=S.done.filter(id=>id!==h.id);if(!S.pool.includes(h.id))S.pool.push(h.id)}else S.skips=Math.max(0,S.skips-1);
+  S.cur=h.id;save();render();toast('ย้อนกลับแล้ว');
+}
+
+/* list */
+function rows(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=S.songs.filter(s=>!q||(s.t+' '+s.a).toLowerCase().includes(q));
+  $('lnote').textContent=`ทั้งหมด ${S.songs.length} เพลง · ใส่ท่อนฮุกแล้ว ${S.songs.filter(s=>s.h).length} · มีรูปปก ${Object.keys(C).length}`;
+  $('rows').innerHTML=list.map(s=>`<div class="row"><div class="th">${cover(s)}</div><div class="tx"><b>${esc(s.t)}</b><small>${esc(s.a)} · ${s.g==='in'?'สากล':'ไทย'}${s.h?' · มีฮุก':''}</small></div>${S.done.includes(s.id)?'<span class="st done">ร้องแล้ว</span>':''}<button type="button" data-edit="${esc(s.id)}">แก้ไข</button></div>`).join('')||'<p class="note">ไม่พบเพลง</p>';
+}
+let editing=null,pendingCover;
+function openEdit(id){
+  editing=id;pendingCover=undefined;const s=id?byId(id):{t:'',a:'',g:S.mode==='in'?'in':'th',h:''};
+  $('eh').textContent=id?'แก้ไขเพลง':'เพิ่มเพลง';$('eT').value=s.t;$('eA').value=s.a;$('eG').value=s.g;$('eH').value=s.h||'';$('eC').value='';
+  $('eCn').textContent=id&&C[id]?'มีรูปปกแล้ว':'ยังไม่มีรูปปก (ใช้แผ่นเสียงสีอัตโนมัติ)';$('eDel').style.display=id?'':'none';
+  $('dEdit').showModal();
+}
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=320,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);res(c.toDataURL('image/jpeg',.78))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+$('eC').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{pendingCover=await shrink(f);$('eCn').textContent='เลือกรูปใหม่แล้ว กดบันทึก'}catch{toast('เปิดรูปนี้ไม่ได้')}});
+$('eCx').addEventListener('click',()=>{pendingCover=null;$('eCn').textContent='จะลบรูปปกเมื่อกดบันทึก'});
+$('ef').addEventListener('submit',e=>{
+  e.preventDefault();const t=$('eT').value.trim();if(!t)return;
+  let s=editing&&byId(editing);
+  if(!s){s={id:'u'+Date.now().toString(36)};S.songs.push(s);if(S.started&&(S.mode==='all'||$('eG').value===S.mode))S.pool.push(s.id)}
+  Object.assign(s,{t,a:$('eA').value.trim(),g:$('eG').value,h:$('eH').value.trim()});
+  if(pendingCover)C[s.id]=pendingCover;else if(pendingCover===null)delete C[s.id];
+  if(pendingCover!==undefined)saveCovers();
+  save();$('dEdit').close();rows();render();toast('บันทึกแล้ว');
+});
+$('eDel').addEventListener('click',()=>{
+  if(!editing)return;const b=$('eDel');
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='กดอีกครั้งเพื่อลบ';setTimeout(()=>{b.dataset.sure='';b.textContent='ลบเพลงนี้'},3000);return}
+  b.dataset.sure='';b.textContent='ลบเพลงนี้';
+  S.songs=S.songs.filter(s=>s.id!==editing);S.pool=S.pool.filter(i=>i!==editing);S.done=S.done.filter(i=>i!==editing);delete C[editing];saveCovers();
+  if(S.cur===editing)pick();save();$('dEdit').close();rows();render();toast('ลบแล้ว');
+});
+
+$('bCopy').addEventListener('click',async()=>{
+  const txt=JSON.stringify(S.songs.map(({id,t,a,g,h})=>({id,t,a,g,h})));
+  $('io').value=txt;
+  try{await navigator.clipboard.writeText(txt);toast('คัดลอกแล้ว')}catch{$('io').select();toast('เลือกข้อความไว้แล้ว กดคัดลอกเอง')}
+});
+$('bImp').addEventListener('click',()=>{
+  try{const a=JSON.parse($('io').value);if(!Array.isArray(a)||!a.every(x=>x&&typeof x.t==='string'))throw 0;
+    S.songs=a.map((x,i)=>({id:String(x.id||'i'+i),t:x.t,a:String(x.a||''),g:x.g==='in'?'in':'th',h:String(x.h||'')}));
+    S.started=false;S.hist=[];save();rows();render();toast(`นำเข้า ${S.songs.length} เพลงแล้ว`)}
+  catch{toast('ข้อมูลไม่ถูกต้อง')}
+});
+$('bReset').addEventListener('click',e=>{
+  const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{b.dataset.sure='';b.textContent='คืนค่ารายชื่อเริ่มต้น'},3000);return}
+  b.dataset.sure='';b.textContent='คืนค่ารายชื่อเริ่มต้น';
+  const hooks=Object.fromEntries(S.songs.map(s=>[s.id,s.h]));S.songs=seedSongs().map(s=>({...s,h:hooks[s.id]||''}));
+  S.started=false;S.hist=[];save();rows();render();toast('คืนค่าแล้ว');
+});
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.mode){S.mode=t.dataset.mode;save();render()}
+  else if(t.id==='bGo'||t.id==='bAgain')start();
+  else if(t.id==='bYes')act('yes');
+  else if(t.id==='bSkip')act('skip');
+  else if(t.id==='bEditCur')openEdit(S.cur);
+  else if(t.dataset.edit)openEdit(t.dataset.edit);
+  else if(t.hasAttribute('data-close'))t.closest('dialog').close();
+});
+$('bUndo').addEventListener('click',undo);
+$('bList').addEventListener('click',()=>{rows();$('dList').showModal()});
+$('bAdd').addEventListener('click',()=>openEdit(null));
+$('bNew').addEventListener('click',e=>{
+  const b=e.currentTarget;if(S.started&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='กดอีกครั้งเพื่อเริ่มใหม่';setTimeout(()=>{b.dataset.sure='';b.textContent='เริ่มรอบใหม่'},3000);return}
+  b.dataset.sure='';b.textContent='เริ่มรอบใหม่';S.started=false;S.hist=[];S.done=[];S.skips=0;save();render();
+});
+$('q').addEventListener('input',rows);
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||!S.started||!S.cur)return;
+  if(e.key==='Enter'){e.preventDefault();act('yes')}else if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();act('skip')}
+});
+
+render();
+}
+</script>
+</body>
+</html>
