@@ -147,11 +147,12 @@ const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 const saveCovers=()=>{try{localStorage.setItem(KC,JSON.stringify(C));return true}catch{toast('ที่เก็บรูปเต็ม ลองใช้รูปเล็กลง');return false}};
 
 let S=load(K,null);
-if(!S||!Array.isArray(S.songs))S={songs:seedSongs(),mode:'th',pool:[],done:[],cur:null,skips:0,hist:[],started:false};
+if(!S||!Array.isArray(S.songs))S={songs:seedSongs(),mode:'h',v:2,pool:[],done:[],cur:null,skips:0,hist:[],started:false};
 let C=load(KC,{});
 S.del=S.del||[];
+if(!S.v){if(!S.started)S.mode='h';S.v=2}
 const GONE=['s109'];S.songs=S.songs.filter(s=>s.e||!GONE.includes(s.id));S.pool=(S.pool||[]).filter(id=>!GONE.includes(id));
-{const have=new Map(S.songs.map(s=>[s.id,s]));for(const o of seedSongs()){const s=have.get(o.id);if(!s){if(!S.del.includes(o.id))S.songs.push(o);continue}s.c=o.c;s.p=o.p;s.y=o.y;if(!s.e){s.t=o.t;s.a=o.a;s.g=o.g}if(!s.h&&o.h)s.h=o.h}}
+{const have=new Map(S.songs.map(s=>[s.id,s]));for(const o of seedSongs()){const s=have.get(o.id);if(!s){if(!S.del.includes(o.id))S.songs.push(o);continue}s.c=o.c;s.p=o.p;s.y=o.y;if(!s.e){s.t=o.t;s.a=o.a;s.g=o.g}if(o.h){if(!s.h||!s.e||s.h===s.sh)s.h=o.h;if(s.h===o.h)s.sh=o.h}}}
 
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.codePointAt(0))%360;return h};
 const art=(s,tag)=>{const h=hue(s.t+s.a);return `<div class="art" style="background:linear-gradient(135deg,hsl(${h} 85% 62%),hsl(${(h+50)%360} 80% 45%))">${tag?`<span class="tag">${s.g==='in'?'สากล':'ไทย'}</span>`:''}<div class="disc"><div class="lab" style="background:hsl(${h} 90% 78%)">${esc([...s.t.replace(/^[\s(]+/,'')][0]||'♪')}</div></div></div>`};
@@ -160,12 +161,12 @@ const au=new Audio();au.preload='none';
 const playLbl=()=>{const b=$('bPlay');if(b)b.textContent=au.paused?'▶ ฟังตัวอย่าง':'■ หยุดเพลง'};
 for(const x of['play','pause','ended'])au.addEventListener(x,playLbl);
 const byId=id=>S.songs.find(s=>s.id===id);
-const inMode=s=>S.mode==='all'||s.g===S.mode;
+const inMode=(s,m=S.mode)=>m==='all'||(m==='h'?!!s.h:s.g===m);
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
 
 function stats(){
-  const total=S.started?S.pool.length+S.done.length:S.songs.filter(inMode).length;
+  const total=S.started?S.pool.length+S.done.length:S.songs.filter(s=>inMode(s)).length;
   $('sDone').textContent=S.done.length;$('sLeft').textContent=S.started?S.pool.length:total;$('sSkip').textContent=S.skips;
   $('prog').style.width=total?(S.done.length/total*100)+'%':'0';
   $('bUndo').disabled=!S.hist.length;$('bUndo').style.opacity=S.hist.length?1:.4;
@@ -181,10 +182,10 @@ function render(){
   stats();au.pause();
   const st=$('stage');
   if(!S.started){
-    const n=c=>S.songs.filter(s=>c==='all'||s.g===c).length;
+    const n=c=>S.songs.filter(s=>inMode(s,c)).length;
     st.innerHTML=`<div class="start pop"><h2>ร้องได้ไหม?</h2>
     <p>ส่ง iPad ให้คนทาย สุ่มขึ้นทีละเพลง ร้องท่อนฮุกได้กด "ร้องได้" ร้องไม่ได้กด "ข้าม" เพลงที่ข้ามจะสุ่มวนกลับมาอีก</p>
-    <div class="seg">${[['th','เพลงไทย'],['in','เพลงสากล'],['all','ทั้งหมด']].map(([k,l])=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}">${l} (${n(k)})</button>`).join('')}</div>
+    <div class="seg">${[['h','มีเนื้อเพลง'],['th','เพลงไทย'],['in','เพลงสากล'],['all','ทั้งหมด']].map(([k,l])=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}">${l} (${n(k)})</button>`).join('')}</div>
     <button type="button" class="go" id="bGo">เริ่มเล่น</button></div>`;
     return;
   }
@@ -206,7 +207,7 @@ function render(){
 }
 
 function start(){
-  S.pool=S.songs.filter(inMode).map(s=>s.id);S.done=[];S.skips=0;S.hist=[];S.cur=null;S.started=true;pick();save();render();
+  S.pool=S.songs.filter(s=>inMode(s)).map(s=>s.id);S.done=[];S.skips=0;S.hist=[];S.cur=null;S.started=true;pick();save();render();
 }
 function act(a){
   if(!S.cur)return;
@@ -241,8 +242,9 @@ $('eCx').addEventListener('click',()=>{pendingCover=null;$('eCn').textContent='�
 $('ef').addEventListener('submit',e=>{
   e.preventDefault();const t=$('eT').value.trim();if(!t)return;
   let s=editing&&byId(editing);
-  if(!s){s={id:'u'+Date.now().toString(36)};S.songs.push(s);if(S.started&&(S.mode==='all'||$('eG').value===S.mode))S.pool.push(s.id)}
+  const isNew=!s;if(!s){s={id:'u'+Date.now().toString(36)};S.songs.push(s)}
   Object.assign(s,{t,a:$('eA').value.trim(),g:$('eG').value,h:$('eH').value.trim(),e:1});
+  if(isNew&&S.started&&inMode(s))S.pool.push(s.id);
   if(pendingCover)C[s.id]=pendingCover;else if(pendingCover===null)delete C[s.id];
   if(pendingCover!==undefined)saveCovers();
   save();$('dEdit').close();rows();render();toast('บันทึกแล้ว');

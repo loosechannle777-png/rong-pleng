@@ -33,7 +33,7 @@ KIMINOTO - SPRITE ft. YOUNGOHM
 ซ่อนกลิ่น - ปาล์มมี่
 โสดกะปริบกะปรอย - ปอ อรรณพ
 เปิดเพลงไหน เปิดเมื่อไหร่ ก็ยังสวยงาม - TATTOO COLOUR
-Cinderella - TATTOO COLOUR
+ซินเดอเรลล่า (Cinderella) - TATTOO COLOUR
 วาฬเกยตื้น - GUNGUN
 ฉลามชอบงับคุณ - Bonnadol ft. IIVY B
 ทักครับ - Lipta ft. GUYGEEGEE
@@ -800,7 +800,7 @@ MAKE IT RAIN (Money) - Kratae RSIAM
 คนละชั้น - Jaonaay
 แปะหัวใจ (14th Feb) - Jaonaay & Juné
 โกงรักไม่ได้ - Jaonaay
-คืนที่ดาวเต็มฟ้า (reproduced) - Jaonaay
+คืนที่ดาวเต็มฟ้า - Pramote Wilepana
 ทุกนาที (THEM JEANS) - Jaonaay ft. Sexski
 อยู่ต่อเลยได้ไหม - Singto Numchok
 ฉันจะมีเธออยู่ - Singto Numchok
@@ -862,6 +862,37 @@ Fail (ขันหมากล่ม) - The Rube
 ถ้า - Mr.Team
 ใจหายไปเลย - Mr.Team
 คนใหม่ - Mr.Team
+ฟ้า - Tattoo Colour
+12345 I Love You - The Bottom Blues
+ยิ่งรู้จักยิ่งรักเธอ - Da Endorphine
+ผ้าเช็ดหน้า - Triumphs Kingdom
+O.K.นะคะ - แคทรียา อิงลิช
+พูดอีกที - Christina Aguilar
+เลือดกรุ๊ปบี (B Blood Type) - CHRRISSA (เอิ้ก ชาลิสา)
+จังหวะตกหลุมรัก (Magic Moment) - DIDIxDADA
+โกหก - Tattoo Colour
+เลี้ยงส่ง - So Cool
+เด็กมีปัญหา - Four-Mod
+เตือนแล้วนะ (Love Warning) - Third Kamikaze
+อยากได้แฟนเก่าเพิ่มมั้ย - Four-Mod
+แค่ที่รัก - 3.2.1
+รักฉันเรียกว่าเธอ - All Kamikaze
+เธอมีเขา - 3.2.1
+บ่กล้าบอกครู (แต่หนูกล้าบอกอ้าย) - Earnkwan Waranya
+กรุณาฟังให้จบ - Cham Chamrum
+ผู้สาวขาเลาะ - Lumyai Hitongkam
+ขอใจเธอแลกเบอร์โทร - Yinglee Srijumpol
+คุกกี้เสี่ยงทาย (Koisuru Fortune Cookie) - BNK48
+ติดฝน - PiXXiE
+ไม่ได้ก็ไม่เอา - PiXXiE ft. Zom Marie
+สองใจ - Da Endorphine
+พี่ๆ ตัดแว่นให้หน่อย - SERIOUS BACON
+พอเถอะ - MEAN Band
+Undo - Pop Pongkool & Wonderframe
+ไม่พูดดีกว่า - NINEW
+ถ้าเขาจะรัก (ยืนเฉยๆเขาก็รัก) - First Anuwat
+รักติดไซเรน (My Ambulance) - Ice Paris & PEARWAH
+ร่มสีเทา - Whatcharawalee
 
 == เพลงสากล ==
 Old Town Road - Lil Nas X ft. Billy Ray Cyrus
@@ -1217,3 +1248,5 @@ Take What You Need - The Chainsmokers
 Levels - Avicii
 Hey Brother - Avicii
 I Could Be the One (Avicii vs. Nicky Romero) - Avicii & Nicky Romero
+Santa Lucia - Andrea Bocelli
+We Wish You A Merry Christmas - Pentatonix

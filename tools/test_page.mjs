@@ -45,13 +45,13 @@ await cdp('Page.navigate', {url}); await sleep(1500);
 // old saved state: first 271 seed songs without the new fields, s109 present, one user hook
 await ev(`(()=>{const m=document.documentElement.outerHTML.match(/\\/\\*SEED\\*\\/([\\s\\S]*?)\\/\\*END\\*\\//);const seed=JSON.parse(m[1]);
   const old=seed.filter(s=>+s.id.slice(1)<271).map(({id,t,a,g})=>({id,t,a,g,h:''}));old.splice(109,0,{id:'s109',t:'พักก่อน',a:'MILLI',g:'th',h:''});
-  old[0].h='ฮุกเดิมที่ผู้ใช้พิมพ์';localStorage.setItem('rongtor-v1',JSON.stringify({songs:old,mode:'th',pool:[],done:[],cur:null,skips:0,hist:[],started:false}));return old.length})()`);
+  old[0].h='ฮุกเดิมที่ผู้ใช้พิมพ์';old[0].e=1;old[1].h='ฮุกชุดเก่า';old[1].sh='ฮุกชุดเก่า';old[1].e=1;old[58].h='ฮุกเก่าของเว็บ';old[97].e=1;localStorage.setItem('rongtor-v1',JSON.stringify({songs:old,mode:'th',pool:[],done:[],cur:null,skips:0,hist:[],started:false}));return old.length})()`);
 await cdp('Page.reload'); await sleep(2000);
 console.log('songs after merge', await ev(`JSON.parse(localStorage.getItem('rongtor-v1')||'null')?.songs?.length ?? document.querySelectorAll('.seg button').length`));
 console.log('start buttons', await ev(`[...document.querySelectorAll('.seg button')].map(b=>b.textContent).join(' / ')`));
 await shot('t1_start.png');
 await ev(`document.getElementById('bGo').click()`); await sleep(2500);
-const card = async () => ev(`({t:document.querySelector('.ttl')?.textContent,a:document.querySelector('.artist')?.textContent,img:document.querySelector('.cover img.ov')?.complete&&document.querySelector('.cover img.ov')?.naturalWidth,play:!!document.getElementById('bPlay'),left:document.getElementById('sLeft').textContent})`);
+const card = async () => ev(`({hook:document.querySelector('.hook:not(.empty)')?.innerText,t:document.querySelector('.ttl')?.textContent,a:document.querySelector('.artist')?.textContent,img:document.querySelector('.cover img.ov')?.complete&&document.querySelector('.cover img.ov')?.naturalWidth,play:!!document.getElementById('bPlay'),left:document.getElementById('sLeft').textContent})`);
 console.log('card1', JSON.stringify(await card()));
 await shot('t2_card.png');
 await ev(`document.getElementById('bPlay')?.click()`); await sleep(2500);
@@ -59,7 +59,8 @@ console.log('audio playing', await ev(`(()=>{const b=document.getElementById('bP
 await ev(`document.getElementById('bYes').click()`); await sleep(300);
 await ev(`document.getElementById('bSkip').click()`); await sleep(1500);
 console.log('card3', JSON.stringify(await card()));
-console.log('hook s0', await ev(`JSON.parse(localStorage.getItem('rongtor-v1')).songs.find(s=>s.id==='s0').h`));
+console.log('mode after merge', await ev(`JSON.parse(localStorage.getItem('rongtor-v1')).mode`));
+console.log('hooks s0 kept / s1 updated / s58 updated / s97 filled', await ev(`(()=>{const L=JSON.parse(localStorage.getItem('rongtor-v1')).songs,g=i=>L.find(s=>s.id===i).h.split('\\n')[0];return [g('s0'),g('s1'),g('s58'),g('s97')].join(' | ')})()`));
 console.log('s109 gone', await ev(`!JSON.parse(localStorage.getItem('rongtor-v1')).songs.some(s=>s.id==='s109')`));
 await ev(`document.getElementById('bList').click()`); await sleep(2000);
 await shot('t3_list.png');
