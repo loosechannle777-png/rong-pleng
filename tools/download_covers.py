@@ -29,6 +29,10 @@ def get(s):
             if 'ytimg' in url:  # YouTube frame is 16:9: crop the centre square
                 im = Image.open(io.BytesIO(data)).convert('RGB')
                 w, h = im.size
+                if abs(w / h - 4 / 3) < 0.02:  # sd/hq thumbnails: 16:9 frame between black bars
+                    top = (h - w * 9 // 16) // 2
+                    im = im.crop((0, top, w, h - top))
+                    w, h = im.size
                 im = im.crop(((w - h) // 2, 0, (w + h) // 2, h)).resize((600, 600), Image.LANCZOS)
                 im.save(f, 'JPEG', quality=90)
             else:

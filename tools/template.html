@@ -29,6 +29,7 @@ main{flex:1;display:grid;place-items:center;padding:20px}
 .cover{aspect-ratio:1;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px #000c,0 0 0 1px #ffffff1a}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ov.lb{transform:scale(1.34)} /* 4:3 YouTube thumbnail with black bars above and below */
 .row .th{position:relative}
 .art{width:100%;height:100%;display:grid;place-items:center;position:relative}
 .art .disc{width:78%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0910 0 2px,#17131f 2px 5px);display:grid;place-items:center;box-shadow:0 10px 40px #0008}
@@ -161,7 +162,7 @@ const GONE=['s109'];S.songs=S.songs.filter(s=>s.e||!GONE.includes(s.id));S.pool=
 
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.codePointAt(0))%360;return h};
 const art=(s,tag)=>{const h=hue(s.t+s.a);return `<div class="art" style="background:linear-gradient(135deg,hsl(${h} 85% 62%),hsl(${(h+50)%360} 80% 45%))">${tag?`<span class="tag">${s.g==='in'?'สากล':'ไทย'}</span>`:''}<div class="disc"><div class="lab" style="background:hsl(${h} 90% 78%)">${esc([...s.t.replace(/^[\s(]+/,'')][0]||'♪')}</div></div></div>`};
-const cover=(s,tag,big)=>C[s.id]?`<img alt="ปกเพลง ${esc(s.t)}" src="${C[s.id]}">`:art(s,tag)+(s.c?`<img class="ov" alt="ปกเพลง ${esc(s.t)}" loading="lazy" src="${esc(big?s.c.replace('300x300','600x600'):s.c)}" onerror="this.remove()">`:'');
+const cover=(s,tag,big)=>C[s.id]?`<img alt="ปกเพลง ${esc(s.t)}" src="${C[s.id]}">`:art(s,tag)+(s.c?`<img class="ov${/ytimg.*\/(sd|hq)default/.test(s.c)?' lb':''}" alt="ปกเพลง ${esc(s.t)}" loading="lazy" src="${esc(big?s.c.replace('300x300','600x600'):s.c)}" onerror="this.remove()">`:'');
 const au=new Audio();au.preload='none';
 const playLbl=()=>{const b=$('bPlay');if(b)b.textContent=au.paused?'▶ ฟังตัวอย่าง':'■ หยุดเพลง'};
 for(const x of['play','pause','ended'])au.addEventListener(x,playLbl);

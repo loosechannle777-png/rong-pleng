@@ -366,7 +366,7 @@ FIRE BOY - PP KRIT
 I'll Do It How You Like It - PP KRIT
 ลังเล - PP KRIT
 เก่งไม่พอ GOOD (not) ENOUGH - PP KRIT
-Ghost - Jeff Satur
+ซ่อน(ไม่)หา (Ghost) - Jeff Satur
 เหมือนวิวาห์ (Rain wedding) - Jeff Satur
 ลืมไปแล้วว่าลืมยังไง (Fade) - Jeff Satur
 ของขวัญปีใหม่ (Golden Night) - Jeff Satur
@@ -557,7 +557,7 @@ Today, Last Year - Moderndog
 รักแรกพบ - Tattoo Colour
 รองเท้าเก่า - Tattoo Colour
 เธอไม่อาจเอารักไปจากหัวใจ - Tattoo Colour
-Good Luck to The Both of Us - Tattoo Colour
+ขอให้เราทั้งคู่โชคดี (Good Luck to The Both of Us) - Tattoo Colour
 No.1 - Tattoo Colour
 กรรมตามสนอง - Mild
 ซาโยนาระ - Mild
@@ -893,6 +893,52 @@ Undo - Pop Pongkool & Wonderframe
 ถ้าเขาจะรัก (ยืนเฉยๆเขาก็รัก) - First Anuwat
 รักติดไซเรน (My Ambulance) - Ice Paris & PEARWAH
 ร่มสีเทา - Whatcharawalee
+สัญญาเดือนหก (Rocket Festival) - โจอี้ ภูวศิษฐ์
+รีสตาร์ท (Restart) - Room 39
+ธรรมดาแสนพิเศษ (Extraordinary) - Anatomy Rabbit
+17 - Dept
+ใจเย็น - Pancake
+รักแท้...ยังไง - Namcha Sheranut
+ไม่ตอบเลยน้า (What's the matter?) - LAZ 1
+อยากเปลี่ยนนามสกุล - แหม่ม พิมานรัมย์
+Myujikkii - BNK48
+หมวยนี่คะ - China Dolls
+ฉบับปรับปรุง - Zentyarb & PUNYARB ft. LAZYLOXY
+ซมซาน - Sek Loso
+มหาลัยวัวชน - วงพัทลุง พาราฮัท
+อู้ห์ (Ooh!) - Palmy
+แฟนฉัน (Love Ads) - SERIOUS BACON
+เพื่อนดีเด่น (BEST FRIEND 4EVER) - SERIOUS BACON
+ไม่อยากฟัง - SERIOUS BACON
+รักเขาแทนฉันที (Promise Me) - SERIOUS BACON
+วังวน (LOOP) - ONEONE
+แป๊บนึง (Can You Stay?) - SERIOUS BACON ft. Whal & Dolph
+ไม่พิเศษ - SERIOUS BACON
+กลัวว่าฉันจะไม่เสียใจ (Fear) - PURPEECH
+บังเอิญพบทานตะวัน (.png) - PURPEECH
+โกหกเธอทั้งนั้น (Pinocchio) - SERIOUS BACON
+อ๊ะป่าว - The 38 Years Ago
+ยิ้มอันตราย - PORZAX
+100 เหตุผล - Ster
+หมายความว่าอะไร - MEAN Band
+ขัดใจ - Colorpitch
+ขอเวลาลืม - Aun Feeble Heart ft. Ouiai
+รักต้องเปิด (แน่นอก) - 3.2.1 ft. ใบเตย อาร์สยาม
+ชิมิ - Bluberry RSiam
+เจ้าที่แรง - Bluberry RSiam
+สกัดดาวยั่ว - ใบเตย อาร์สยาม
+กระเป๋าแบนแฟนยิ้ม - The Richman Toy
+ฝากให้เขารัก - Yes'sir days
+9 นาฬิกา - SPF
+อยากจะกอดเธอนาน ๆ (HAVE A GOOD TIME) - BLVCKHEART
+ใจเหลือเหลือ - Dr.Fuu
+เจ้าของที่ (My Favorite) - Mirrr
+อันเฟรนด์ (Unfriend) - Helmetheads
+อาจเป็นเพราะฉันเอง (me.) - PURPEECH
+แก้บน - Kantong Tungngern
+จื่อบ่ - Kantong Tungngern
+รักคือฝันไป - สาว สาว สาว
+ปูหนีบอิปิ - พร จันทพร
 
 == เพลงสากล ==
 Old Town Road - Lil Nas X ft. Billy Ray Cyrus
