@@ -199,9 +199,9 @@ function render(){
       ${S.hist.some(h=>h.a==='skip'&&h.id===s.id)?'<span class="badge">วนกลับมาอีกครั้ง</span>':''}
       <div class="ttl">${esc(s.t)}</div>
       <div class="artist">${esc(s.a)}</div>
-      ${s.h?`<div class="hook">${esc(s.h)}</div>`:`<div class="hook empty">ยังไม่มีท่อนฮุก ร้องท่อนที่จำได้ไปเลย หรือกด "แก้ไขเพลงนี้" เพื่อใส่เนื้อเพลง</div>`}
+      ${s.h?`<div class="hook">${esc(s.h)}</div>`:`<div class="hook empty">ยังไม่มีท่อนฮุกบนการ์ด กด "ดูเนื้อเพลง" เพื่อเปิดเนื้อเพลงในแท็บใหม่ หรือกด "แก้ไขเพลงนี้" เพื่อพิมพ์ฮุกเก็บไว้</div>`}
       <div class="acts"><button type="button" class="skip" id="bSkip">ข้าม</button><button type="button" class="yes" id="bYes">ร้องได้!</button></div>
-      <div class="tools">${s.p?'<button type="button" id="bPlay">▶ ฟังตัวอย่าง</button>':s.y?`<a class="btn" href="https://www.youtube.com/watch?v=${esc(s.y)}" target="_blank" rel="noopener">▶ ดูคลิป</a>`:''}<button type="button" id="bEditCur">แก้ไขเพลงนี้</button></div>
+      <div class="tools">${s.p?'<button type="button" id="bPlay">▶ ฟังตัวอย่าง</button>':s.y?`<a class="btn" href="https://www.youtube.com/watch?v=${esc(s.y)}" target="_blank" rel="noopener">▶ ดูคลิป</a>`:''}<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent('เนื้อเพลง '+s.t+' '+s.a.split(/ ft\. /)[0])}" target="_blank" rel="noopener">ดูเนื้อเพลง</a><button type="button" id="bEditCur">แก้ไขเพลงนี้</button></div>
     </div></div>`;
 }
 
