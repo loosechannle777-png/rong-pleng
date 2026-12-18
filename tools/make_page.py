@@ -29,4 +29,12 @@ for b in batches:
         s = by[e['id']]
         log += [f"{s['t']} - {s['a']}", e['h'], '']
 (root / 'LOG เนื้อเพลง.txt').write_text('\n'.join(log), 'utf8', newline='\r\n')
+todo = [s for s in songs if not s['h']]
+th, en = [s for s in todo if s['g'] == 'th'], [s for s in todo if s['g'] != 'th']
+lst = [f'เพลงที่ยังไม่มีเนื้อ · {len(todo)} เพลง', 'พิมพ์เนื้อใต้ชื่อเพลงที่หาได้ แล้วส่งกลับมาทั้งไฟล์หรือเฉพาะเพลงที่ใส่เนื้อแล้วก็ได้', '']
+for name, group in (('เพลงไทย', th), ('เพลงสากล', en)):
+    lst += ['=' * 12 + f' {name} ({len(group)} เพลง) ' + '=' * 12, '']
+    for s in group:
+        lst += [f"{s['t']} - {s['a']}", '']
+(root / 'เพลงที่ยังไม่มีเนื้อ.txt').write_text('\n'.join(lst), 'utf8', newline='\r\n')
 print(len(keep), 'songs,', len(hooks), 'with lyrics ->', len(page) // 1024, 'KB')

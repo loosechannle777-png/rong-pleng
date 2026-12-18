@@ -58,13 +58,14 @@ for f in os.listdir(d):
     try:
         it=table(b) if f.endswith('.ldb') else logf(b) if f.endswith('.log') else []
         for seq,k,v in it:
-            if k.startswith(b'_https://loosechannle777-png.github.io') and k.endswith(b'rongtor-v1') and v:
-                if best is None or seq>best[0]:best=(seq,v,f)
+            # any origin: the website, or index.html opened from disk (_file://)
+            if k.endswith(b'rongtor-v1') and v:
+                if best is None or seq>best[0]:best=(seq,v,f,k)
     except Exception as e: print('skip',f,e)
-seq,v,f=best
+seq,v,f,k=best
 s=v[1:].decode('utf-16-le') if v[0]==0 else v[1:].decode('latin1')
 S=json.loads(s)
 hooks={x['id']:{'t':x['t'],'h':x['h']} for x in S['songs'] if x.get('h')}
 json.dump(hooks,open(out,'w',encoding='utf8'),ensure_ascii=False,indent=1)
-print('from',f,'seq',seq,'songs',len(S['songs']),'hooks',len(hooks))
+print('from',f,'origin',k.split(b'\x00')[0].decode('latin1'),'seq',seq,'songs',len(S['songs']),'hooks',len(hooks))
 for i,x in hooks.items(): print(i,x['t'],'|',x['h'].replace('\n',' / ')[:90])
