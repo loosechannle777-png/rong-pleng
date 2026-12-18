@@ -1,0 +1,51 @@
+s4	พิจารณา - Musketeers ft. MAIYARAP	NO MATCH
+s9	Reborn - Atom ชนกันต์	NO MATCH
+s10	อ้าว - Atom ชนกันต์	NO MATCH
+s11	ทางของฝุ่น - Atom ชนกันต์	NO MATCH
+s13	ดอกกระเจียวบาน - ก้อง ห้วยไร่	NO MATCH
+s14	นะหน้าทอง - โจอี้ ภูวศิษฐ์	NO MATCH
+s15	เต๋อ - โจอี้ ภูวศิษฐ์	NO MATCH
+s16	หัวใจผมว่าง (ไฟเย็น) - YOUNGOHM x สุรพล สมบัติเจริญ	NO MATCH
+s17	ธารารัตน์ - YOUNGOHM	NO MATCH
+s20	ลูกอม - วัชราวลี	NO MATCH
+s21	แดงกับเขียว - TaitosmitH	NO MATCH
+s27	เนเน่... นายแน่มาก - แอ๊ด คาราบาว และผองเพื่อน	NO MATCH
+s28	คนล่าฝัน - คาราบาว	NO MATCH
+s29	บัวลอย - คาราบาว	NO MATCH
+s30	อยากร้องดังดัง - ปาล์มมี่	NO MATCH
+s31	ซ่อนกลิ่น - ปาล์มมี่	NO MATCH
+s32	โสดกะปริบกะปรอย - ปอ อรรณพ	NO MATCH
+s38	อ้ายจัสวอนนาเป็นแฟนยูได้บ่ - สิงโต นำโชค	NO MATCH
+s40	รักรักรักรักรักรัก (Talk Less) - D GERRARD	=>	รักรักรักรักรักรักรัก (Talk Less) - D Gerrard	0.92
+s41	เป็นไรไหม - OG-ANIC x LAZYLOXY	NO MATCH
+s44	ไอติม (Skibidi) - JUEPAK	=>	ไอติม Skibidi - Juepak Di	0.90
+s45	จี่หอย - พี สะเดิด	NO MATCH
+s46	Too Much So Much Very Much - เบิร์ด ธงไชย	NO MATCH
+s49	แว้นฟอหล่อเฟี้ยว - แจ๊ส สปุ๊กนิค ปาปิยอง กุ๊กกุ๊ก	NO MATCH
+s50	แฟนพันธุ์ทาง (Spy) - Timethai	NO MATCH
+s51	HIT ME UP - TIMETHAI	NO MATCH
+s52	คุณและคุณเท่านั้น - แกงส้ม ธนทัต	NO MATCH
+s54	อยู่ได้ (ineednoone) - Tilly Birds	=>	อยู่ได้ ได้อยู่ (ineednoone) - Tilly Birds	0.90
+s62	พิง - นนท์ ธนนท์	NO MATCH
+s63	พูดลอยๆ (Just Sayin') - YUPP!	NO MATCH
+s65	จั๊กกิ้มกับตั๊กโต - วงตั๊กโต อาร์สยาม	NO MATCH
+s66	โจงกระเบน - นคร มงคลายน	NO MATCH
+s68	ไก่ - เป้ อารักษ์	NO MATCH
+s76	ชาร์จแบตหน่อย (My Charger) - Morvasu ft. Praesun	=>	ชาร์จแบตหน่อยยย (My Charger) - Morvasu	0.92
+s93	ใครคนนั้น - Bodyslam	NO MATCH
+s97	Same Page? - Tilly Birds	NO MATCH
+s103	ทนพิษบาดแผลไม่ไหว - Big Ass	NO MATCH
+s104	สบาย สบาย - เบิร์ด ธงไชย	NO MATCH
+s105	เพียงชายคนนี้ (ไม่ใช่ผู้วิเศษ) - เบิร์ด ธงไชย	NO MATCH
+s108	ชอบตัวเองตอนอยู่กับเธอ - Ink Waruntorn	NO MATCH
+s109	พักก่อน - MILLI	NO MATCH
+s112	มีผลต่อหัวใจ - Nuvo	NO MATCH
+s113	ห่อหมกฮวกไปฝากป้า - เวียง นฤมล	NO MATCH
+s114	กระแซะเข้ามาซิ - ลำไย ไหทองคำ	NO MATCH
+s115	ผู้ชายในฝัน - ลำไย ไหทองคำ	NO MATCH
+s116	คนบ้านเดียวกัน - ไผ่ พงศธร	NO MATCH
+s117	เต่างอย - จินตหรา พูนลาภ	NO MATCH
+s132	abcdefu - GAYLE	=>	abc (nicer) - GAYLE	0.90
+s144	Somewhere Over the Rainbow - Israel Kamakawiwoʻole	NO MATCH
+s171	Mr. Boombastic - Shaggy	=>	Boombastic - Shaggy	0.91
+s172	Jingle Bells - เพลงคริสต์มาส	NO MATCH

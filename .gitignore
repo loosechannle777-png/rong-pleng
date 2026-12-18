@@ -1,0 +1,7 @@
+ภาพปกเพลง/
+tools/api_cache.json
+tools/songs_raw.json
+tools/miss_cands.json
+tools/yt_cands.json
+tools/build.log
+tools/__pycache__/
