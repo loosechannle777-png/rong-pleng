@@ -68,6 +68,19 @@ console.log('list note', await ev(`document.getElementById('lnote').textContent`
 await cdp('Emulation.setDeviceMetricsOverride', {width: 820, height: 1180, deviceScaleFactor: 1, mobile: true});
 await ev(`document.querySelector('[data-close]').click();document.getElementById('bSkip').click()`); await sleep(2000);
 await shot('t4_portrait.png');
+await cdp('Emulation.setDeviceMetricsOverride', {width: 1180, height: 820, deviceScaleFactor: 1, mobile: false});
+// the game's state lives inside a block, so put a song on the card through localStorage + reload
+const showCard = async sid => { await ev(`(()=>{const S=JSON.parse(localStorage.getItem('rongtor-v1'));S.cur='${sid}';if(!S.pool.includes('${sid}'))S.pool.push('${sid}');localStorage.setItem('rongtor-v1',JSON.stringify(S))})()`);
+  await cdp('Page.reload'); await sleep(1500); };
+await showCard('s112');
+console.log('s112', await ev(`document.querySelector('.ttl').textContent+' preview button '+(!!document.getElementById('bPlay')&&!document.getElementById('bYt'))`));
+await showCard('s21');
+console.log('s21', await ev(`document.querySelector('.ttl').textContent+' clip button '+!!document.getElementById('bYt')`));
+await ev(`document.getElementById('bYt').click()`); await sleep(4000);
+console.log('youtube dialog', await ev(`document.getElementById('dYt').open+' '+document.getElementById('ytF').src`));
+await shot('t5_youtube.png');
+await ev(`document.querySelector('#dYt [data-close]').click()`); await sleep(300);
+console.log('after close', await ev(`document.getElementById('dYt').open+' '+document.getElementById('ytF').src`));
 console.log('errors', JSON.stringify(errors));
 ws.close(); chrome.kill(); srv.close();
 setTimeout(() => process.exit(0), 300);

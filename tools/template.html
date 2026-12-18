@@ -46,6 +46,7 @@ main{flex:1;display:grid;place-items:center;padding:20px}
 .badge{display:inline-block;font-size:14px;padding:2px 12px;border-radius:99px;background:#ff4f6d33;color:#ffc2cd;justify-self:start;align-self:flex-start}
 @media(max-width:760px),(orientation:portrait){.badge{align-self:center}}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
+.yt{aspect-ratio:16/9;background:#000}.yt iframe{width:100%;height:100%;border:0;display:block}
 .tools button,.btn{min-height:44px;font-size:15px;background:#ffffff10}
 .btn{display:inline-flex;align-items:center;padding:0 18px;border-radius:14px;color:inherit;text-decoration:none;font-weight:600}
 .pop{animation:pop .35s ease}
@@ -131,6 +132,10 @@ textarea{min-height:96px;resize:vertical}
     <div class="fx"><button type="submit" class="pri">บันทึก</button><button type="button" id="eDel" class="del">ลบเพลงนี้</button></div>
   </form>
 </dialog>
+<dialog id="dYt">
+  <div class="dh"><h2 id="ytT">ฟังเพลง</h2><a id="ytL" class="btn" target="_blank" rel="noopener">เปิดใน YouTube</a><button type="button" data-close>ปิด</button></div>
+  <div class="yt"><iframe id="ytF" title="คลิปเพลง" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+</dialog>
 
 <div class="toast" id="toast"></div>
 
@@ -202,7 +207,7 @@ function render(){
       <div class="artist">${esc(s.a)}</div>
       ${s.h?`<div class="hook">${esc(s.h)}</div>`:`<div class="hook empty">ยังไม่มีท่อนฮุกบนการ์ด กด "ดูเนื้อเพลง" เพื่อเปิดเนื้อเพลงในแท็บใหม่ หรือกด "แก้ไขเพลงนี้" เพื่อพิมพ์ฮุกเก็บไว้</div>`}
       <div class="acts"><button type="button" class="skip" id="bSkip">ข้าม</button><button type="button" class="yes" id="bYes">ร้องได้!</button></div>
-      <div class="tools">${s.p?'<button type="button" id="bPlay">▶ ฟังตัวอย่าง</button>':s.y?`<a class="btn" href="https://www.youtube.com/watch?v=${esc(s.y)}" target="_blank" rel="noopener">▶ ดูคลิป</a>`:''}<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent('เนื้อเพลง '+s.t+' '+s.a.split(/ ft\. /)[0])}" target="_blank" rel="noopener">ดูเนื้อเพลง</a><button type="button" id="bEditCur">แก้ไขเพลงนี้</button></div>
+      <div class="tools">${s.p?'<button type="button" id="bPlay">▶ ฟังตัวอย่าง</button>':s.y?'<button type="button" id="bYt">▶ ฟังเพลง</button>':''}<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent('เนื้อเพลง '+s.t+' '+s.a.split(/ ft\. /)[0])}" target="_blank" rel="noopener">ดูเนื้อเพลง</a><button type="button" id="bEditCur">แก้ไขเพลงนี้</button></div>
     </div></div>`;
 }
 
@@ -283,9 +288,11 @@ document.addEventListener('click',e=>{
   else if(t.id==='bSkip')act('skip');
   else if(t.id==='bEditCur')openEdit(S.cur);
   else if(t.id==='bPlay'){const s=byId(S.cur);if(!s?.p)return;if(!au.paused){au.pause();return}if(au.src!==s.p)au.src=s.p;au.play().catch(()=>toast('เล่นเสียงไม่ได้'))}
+  else if(t.id==='bYt'){const s=byId(S.cur);if(!s?.y)return;$('ytT').textContent=s.t;$('ytL').href='https://www.youtube.com/watch?v='+encodeURIComponent(s.y);$('ytF').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(s.y)+'?autoplay=1&playsinline=1&rel=0';$('dYt').showModal()}
   else if(t.dataset.edit)openEdit(t.dataset.edit);
   else if(t.hasAttribute('data-close'))t.closest('dialog').close();
 });
+$('dYt').addEventListener('close',()=>{$('ytF').src='about:blank'});
 $('bUndo').addEventListener('click',undo);
 $('bList').addEventListener('click',()=>{rows();$('dList').showModal()});
 $('bAdd').addEventListener('click',()=>openEdit(null));
