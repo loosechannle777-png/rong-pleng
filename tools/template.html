@@ -189,7 +189,7 @@ function render(){
   const st=$('stage');
   if(!S.started){
     const n=c=>S.songs.filter(s=>inMode(s,c)).length;
-    st.innerHTML=`<div class="start pop"><h2>ร้องได้ไหม?</h2>
+    st.innerHTML=`<div class="start pop"><h2>E-Melody</h2>
     <p>ส่ง iPad ให้คนทาย สุ่มขึ้นทีละเพลง ร้องท่อนฮุกได้กด "ร้องได้" ร้องไม่ได้กด "ข้าม" เพลงที่ข้ามจะสุ่มวนกลับมาอีก</p>
     <div class="seg">${[['h','มีเนื้อเพลง'],['th','เพลงไทย'],['in','เพลงสากล'],['all','ทั้งหมด']].map(([k,l])=>`<button type="button" data-mode="${k}" aria-pressed="${S.mode===k}">${l} (${n(k)})</button>`).join('')}</div>
     <button type="button" class="go" id="bGo">เริ่มเล่น</button></div>`;
